@@ -1,0 +1,34 @@
+const APPOINTMENT_STATUSES = Object.freeze({
+  PENDING: 'pending',
+  CONFIRMED: 'confirmed',
+  CANCELLED: 'cancelled',
+  COMPLETED: 'completed',
+  NO_SHOW: 'no_show',
+});
+
+/**
+ * Only pending and confirmed appointments block a staff member's calendar.
+ * "rescheduled" is recorded as an appointment event, never as a current status.
+ */
+const BLOCKING_APPOINTMENT_STATUSES = Object.freeze([
+  APPOINTMENT_STATUSES.PENDING,
+  APPOINTMENT_STATUSES.CONFIRMED,
+]);
+
+const ALLOWED_STATUS_TRANSITIONS = Object.freeze({
+  [APPOINTMENT_STATUSES.PENDING]: [APPOINTMENT_STATUSES.CONFIRMED, APPOINTMENT_STATUSES.CANCELLED],
+  [APPOINTMENT_STATUSES.CONFIRMED]: [
+    APPOINTMENT_STATUSES.COMPLETED,
+    APPOINTMENT_STATUSES.CANCELLED,
+    APPOINTMENT_STATUSES.NO_SHOW,
+  ],
+  [APPOINTMENT_STATUSES.CANCELLED]: [],
+  [APPOINTMENT_STATUSES.COMPLETED]: [],
+  [APPOINTMENT_STATUSES.NO_SHOW]: [],
+});
+
+module.exports = {
+  APPOINTMENT_STATUSES,
+  BLOCKING_APPOINTMENT_STATUSES,
+  ALLOWED_STATUS_TRANSITIONS,
+};
